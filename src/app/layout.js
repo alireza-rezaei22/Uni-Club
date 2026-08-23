@@ -1,7 +1,5 @@
 import "./globals.css";
-import ClientProvider from "./ClientProvider";
-import { cookies } from "next/headers";
-import { verify } from "jsonwebtoken";
+import AuthProvider from "@/Components/AuthProvider/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import { Vazirmatn } from "next/font/google";
 import BottomNav from "@/Components/bottomNav/BottomNav";
@@ -20,26 +18,18 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  let userData = null
-  const tokenCookie = (await cookies()).get('token')
-  const token = tokenCookie?.value
-  try {
-    userData = verify(token, process.env.ACCESSTOKEN_SECRETKEY)
-  } catch {
-    userData = null
-  }
   return (
     <html lang="fa">
       <body
         dir="rtl"
         className={`${vazirmatn.className} antialiased bg-zinc-900`}
       >
-        <ClientProvider userData={userData}>
+        <AuthProvider>
           <Navbar />
           {children}
           <BottomNav />
           <Toaster />
-        </ClientProvider>
+        </AuthProvider>
         <Footer/>
       </body>
     </html>
