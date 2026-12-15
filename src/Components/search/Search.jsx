@@ -13,11 +13,11 @@ export default function Search() {
     }
     return (
         <>
-            <div className="bg-[#0056AA] text-zinc-900 hover:bg-iblue-400 transition-all w-3/5 max-w-80 flex justify-between rounded-full p-2 cursor-pointer">
+            <div className="bg-[#0056AA] text-zinc-100 hover:bg-blue-600 transition-all w-full flex justify-between rounded-full p-2 cursor-pointer">
                 <input
                     value={searchedValue}
                     onChange={(e) => setSearchedValue(e.target.value)}
-                    placeholder="جستوجو"
+                    placeholder="جستوجو..."
                     className="w-4/5 outline-0 cursor-pointer"
                 />
                 <SearchBox onClick={(e)=>search()} />
