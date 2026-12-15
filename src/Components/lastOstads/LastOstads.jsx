@@ -4,7 +4,7 @@ import React from 'react'
 import OstadItem from '../ostadItem/OstadItem'
 import commentModel from '@/model/comment'
 import Link from 'next/link'
-import { ChevronLeft, CloudOffIcon } from 'lucide-react'
+import { CloudOffIcon, GraduationCap, ChevronLeft } from 'lucide-react'
 
 export const revalidate = 30000
 async function LastOstads() {
@@ -20,15 +20,18 @@ async function LastOstads() {
         )
 
         return (
-            <div className="bg-[#0056AA] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
-                <div className='flex justify-between text-sm md:text-xl items-center'>
-                    <h3 className="font-semibold text-indigo-200">آخرین اساتید</h3>
-                    <Link href='/ostads/' className="text-indigo-200 min-w-30 text-sm flex justify-center items-center cursor-pointer py-2 hover:text-blue-500 rounded-xl transition-colors">
+            <div className="bg-[#001225] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
+                <div className='flex justify-between px-3 py-2 text-sm md:text-xl items-center'>
+                    <span className='flex gap-2 text-indigo-200'>
+                        <GraduationCap />
+                        <h3 className="font-semibold ">آخرین اساتید</h3>
+                    </span>
+                    <Link href='/products/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
                         مشاهده همه
-                        <ChevronLeft/>
+                        <ChevronLeft />
                     </Link>
                 </div>
-                <div className="flex gap-2 overflow-x-scroll hide-scrollbar px-2">
+                <div className="flex gap-3 overflow-x-scroll hide-scrollbar px-2">
                     {getItems.map(item => (
                         <OstadItem key={item._id} ostad={item} commentsCount={item.commentsCount} />
                     ))}
@@ -37,15 +40,19 @@ async function LastOstads() {
         )
     } catch {
         return (
-            <div className="bg-[#0056AA] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
-                <div className='flex justify-between text-sm md:text-xl items-center'>
-                    <h3 className="font-semibold text-indigo-200">آخرین اساتید</h3>
-                    <Link href='/ostads/' className="text-indigo-200 min-w-30 flex justify-center items-center cursor-pointer py-2 hover:bg-indigo-600 rounded-xl transition-colors">
+            <div className="bg-[#001225] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
+                <div className='flex justify-between px-3 py-2 text-sm md:text-xl items-center'>
+                    <span className='flex gap-2 text-indigo-200'>
+                        <GraduationCap />
+                        <h3 className="font-semibold ">آخرین اساتید</h3>
+                    </span>
+                    <Link href='/products/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
                         مشاهده همه
+                        <ChevronLeft />
                     </Link>
                 </div>
                 <div className="flex flex-col justify-center items-center gap-2 text-white p-2">
-                    <CloudOffIcon size={42}/>
+                    <CloudOffIcon size={42} />
                     <span>
                         اشکالی در دریافت رخ داد
                     </span>

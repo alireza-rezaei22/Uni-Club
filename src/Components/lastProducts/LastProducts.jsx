@@ -1,7 +1,7 @@
 import connectToDB from '@/configs/DB'
 import React from 'react'
 import Link from 'next/link'
-import { ChevronLeft, CloudOffIcon } from 'lucide-react'
+import { ChevronLeft, CloudOffIcon, Megaphone } from 'lucide-react'
 import productModel from '@/model/product'
 import ProductItem from '../productItem/ProductItem'
 
@@ -13,15 +13,18 @@ async function LastProducts() {
         const plainItems = JSON.parse(JSON.stringify(lastItems))
 
         return (
-            <div className="bg-[#0056AA] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
-                <div className='flex justify-between text-sm md:text-xl items-center'>
-                    <h3 className="font-semibold text-indigo-200">آخرین آگهی ها</h3>
-                    <Link href='/products/' className="text-indigo-200 min-w-30 text-sm flex justify-center items-center cursor-pointer py-2 hover:text-blue-500 rounded-xl transition-colors">
+            <div className="bg-[#001225] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
+                <div className='flex justify-between px-3 py-2 text-sm md:text-xl items-center'>
+                    <span className='flex gap-2 text-indigo-200'>
+                        <Megaphone />
+                        <h3 className="font-semibold ">آخرین آگهی ها</h3>
+                    </span>
+                    <Link href='/products/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
                         مشاهده همه
                         <ChevronLeft />
                     </Link>
                 </div>
-                <div className="flex gap-2 overflow-x-scroll hide-scrollbar px-2">
+                <div className="flex gap-3 overflow-x-scroll hide-scrollbar px-2">
                     {plainItems.map(item => (
                         <ProductItem key={item._id} product={item} />
                     ))}
@@ -30,11 +33,15 @@ async function LastProducts() {
         )
     } catch {
         return (
-            <div className="bg-[#0056AA] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
-                <div className='flex justify-between text-sm md:text-xl items-center'>
-                    <h3 className="font-semibold text-indigo-200">آخرین آگهی ها</h3>
-                    <Link href='/products/' className="text-indigo-200 min-w-30 flex justify-center items-center cursor-pointer py-2 hover:bg-indigo-600 rounded-xl transition-colors">
+            <div className="bg-[#001225] w-full mt-5 p-2 rounded-md flex flex-col gap-1">
+                <div className='flex justify-between px-3 py-2 text-sm md:text-xl items-center'>
+                    <span className='flex gap-2 text-indigo-200'>
+                        <Megaphone />
+                        <h3 className="font-semibold ">آخرین آگهی ها</h3>
+                    </span>
+                    <Link href='/products/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
                         مشاهده همه
+                        <ChevronLeft />
                     </Link>
                 </div>
                 <div className="flex flex-col justify-center items-center gap-2 text-white p-2">
