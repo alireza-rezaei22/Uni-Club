@@ -15,6 +15,10 @@ const schema = mongoose.Schema({
         type: String,
         min: 1,
         required: true
+    },
+    created_at: {
+        type: Date,
+        default: Date.now
     }
 }) 
 const commentModel = mongoose.models?.comment || mongoose.model('comment', schema)

@@ -12,10 +12,10 @@ function ProductItem({ product }) {
 
     return (
         <Link key={_id} href={`/product/${_id}`}>
-            <div className='min-w-72 h-44 bg-zinc-900 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-blue-600 transition-colors'>
+            <div className='min-w-72 h-44 bg-zinc-950 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-blue-600 transition-colors'>
                 <div className='flex justify-between gap-5'>
                     <span className='flex flex-col gap-2 w-2/3'>
-                        <h2 className='text-md text-zinc-400 md:text-lg font-bold'>استاد {title}</h2>
+                        <h2 className='text-md text-zinc-400 md:text-lg font-bold'>{title}</h2>
                         <p className=' text-zinc-600 text-xs md:text-sm font-semibold line-clamp-2'>{description}</p>
                     </span>
                     <div className='w-1/3 relative flex justify-end'>
@@ -35,10 +35,10 @@ function ProductItem({ product }) {
                 <div>
                     <span className='text-zinc-600 text-sm flex justify-between'>
                         <span className='flex gap-4'>
-                            <h4 className='font-bold text-blue-600'>{price ? `${price.toLocaleString()} تومان` : 'توافقی'}</h4>
+                            <h4 className='font-bold text-blue-600'>{price ? `${price.toLocaleString()}` : 'توافقی'}</h4>
                         </span>
                         <span className='flex gap-4'>
-                            <span className='flex gap-1 font-medium'>
+                            <span className='bg-gray-500 px-2 py-1 rounded-full min-w-12 text-white flex items-center justify-center gap-1 font-medium'>
                                 {productCondition}
                             </span>
                             <span className='flex gap-1 font-medium'>

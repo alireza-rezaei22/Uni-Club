@@ -40,7 +40,7 @@ function ItemDate({ date }) {
     },[])
 
     return (
-        <div className='flex items-center text-zinc-500 gap-1 text-xs md:text-sm font-medium'>
+        <div className='flex items-center text-white gap-1 text-xs md:text-sm font-medium'>
             {/* <Clock size={14} /> */}
             <h5>{time}</h5>
             <h5>{itemDateState}</h5>

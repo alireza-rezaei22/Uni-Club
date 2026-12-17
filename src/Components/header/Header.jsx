@@ -25,7 +25,7 @@ function Header() {
     }, [])
 
     return (
-        <header className="relative flex items-center w-full min-h-[200px] h-auto md:h-[50vh] md:mt-4 rounded-lg overflow-hidden">
+        <header className="relative bg-blue-700 flex items-center w-full min-h-[200px] h-auto md:h-[50vh] md:mt-4 rounded-lg overflow-hidden">
 
             <div className="relative w-3/4 md:w-3/5 flex flex-col gap-3 md:gap-4 p-4 md:p-12 text-indigo-200 z-10">
 

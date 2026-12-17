@@ -30,7 +30,7 @@ export default async function page({ params }) {
                 '>
 
                 <Image
-                    className='w-full max-w-130 max-h-96 col-start-4 col-end-6 m-auto rounded-xl'
+                    className='w-full max-w-130 max-h-96 col-start-4 col-end-6 m-auto rounded-xl object-cover'
                     src={image || "/images/default.png"}
                     alt='product image'
                     width={500}

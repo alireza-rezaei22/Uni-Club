@@ -29,9 +29,9 @@ function Category() {
     return (
         <div
             className='w-full flex flex-wrap justify-start
-                    md:bg-[#0056AA] md:h-fit md:flex-col md:p-2 md:space-y-2 md:border md:rounded-md
+                    md:bg-zinc-950 md:h-fit md:flex-col md:p-2 md:space-y-2 md:border md:rounded-md
                 '>
-            <span className='hidden md:flex items-center gap-1'>
+            <span className='hidden text-white md:flex items-center gap-1'>
                 <Funnel size={16} />
                 <h2>دسته بندی</h2>
             </span>

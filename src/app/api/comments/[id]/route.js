@@ -14,11 +14,12 @@ export async function POST(req, { params }) {
                 userId: userInfo.id,
                 comment: userComment
             })
-            const rawComments = await commentModel.find({ ostadId }).populate({ path: 'userId', select: 'name -_id' }).select('userId comment')
+            const rawComments = await commentModel.find({ ostadId }).populate({ path: 'userId', select: 'name -_id' }).select('userId comment created_at')
             const newComments = rawComments.map(c => ({
                 _id: c._id.toString(),
                 comment: c.comment.toString(),
                 userName: c.userId.name.toString(),
+                created_at: c.created_at,
             }))
 
             return Response.json({ msg: 'دیدگاه شما با موفقیت ثبت شد', newComments, status: 201 })

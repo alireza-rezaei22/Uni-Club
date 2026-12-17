@@ -14,7 +14,7 @@ function OstadItem({ ostad, commentsCount }) {
 
     return (
         <Link key={_id} href={`/ostad/${_id}`}>
-            <div className='min-w-72 h-44 bg-zinc-900 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-blue-600 transition-colors'>
+            <div className='min-w-72 h-44 bg-zinc-950 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-blue-600 transition-colors'>
                 <div className='flex justify-between gap-5'>
                     <span className='flex flex-col gap-2 w-2/3'>
                         <h2 className='text-md text-zinc-400 md:text-lg font-bold'>استاد {name}</h2>
