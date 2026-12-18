@@ -8,14 +8,13 @@ export const dynamic = 'force-dynamic';
 export default async function ProductsPage() {
 
   const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/products`, { next: { revalidate: 300 } })
-
+  const productsList = await res.json()
   if (!res.ok) {
     return (
       <PopUp Icon={SearchX} msg={'اتصال برقرار نشد'} />
     );
   }
 
-  const productsList = await res.json()
   return (
     <>
       <main className="flex flex-col items-start md:flex-row md:mx-[5%] p-5">

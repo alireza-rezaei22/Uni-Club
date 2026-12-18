@@ -4,16 +4,18 @@ export const useFilterOstadStore = create((set) => ({
     order: '',
     degrees: [],
     category: '',
-
-    setOrder: (order) => set({ order }),
-    setCategory: (category) => set({ category }),
+    currentPage: 1,
+    setOrder: (order) => set({ order, currentPage: 1 }),
+    setCategory: (category) => set({ category, currentPage: 1 }),
     setDegrees: (newDegree) => set((state) => ({
-        degrees: state.degrees.includes(newDegree) ? state.degrees.filter(degree => degree != newDegree) : [...state.degrees, newDegree]
+        degrees: state.degrees.includes(newDegree) ? state.degrees.filter(degree => degree != newDegree) : [...state.degrees, newDegree], currentPage: 1
     })),
-    clearFilters: () => {
-        set({ order: '', })
-        set({ degrees: [], })
-        set({ category: '', })
-    }
-}
-))
+
+    setCurrentPage: (page) => set({ currentPage: page }),
+    clearFilters: () => set({
+        order: '',
+        degrees: [],
+        category: '',
+        currentPage: 1,
+    }),
+}))

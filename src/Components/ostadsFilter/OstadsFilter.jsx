@@ -13,10 +13,10 @@ function OstadsFilter() {
     const setDegrees = useFilterOstadStore(state => state.setDegrees)
     const setCategory = useFilterOstadStore(state => state.setCategory)
     const clearFilters = useFilterOstadStore(state => state.clearFilters);
-    const { data } = useOstadsFilters({ order, degrees, category })
     const [hasFilter, setHasFilter] = useState(false)
     const [drawerStatus, setDrawerStatus] = useState(false)
-
+    useOstadsFilters()
+    
     const clearFiltersHadler = () => {
         setHasFilter(false)
         clearFilters()
@@ -61,7 +61,7 @@ function OstadsFilter() {
                 {
                     hasFilter &&
                     <button
-                            className='w-full flex justify-start items-center gap-1 text-[#0056AA] hover:bg-blue-200 text-xs font-bold border border-[#0056AA] p-3 rounded-sm transition-colors'
+                        className='w-full flex justify-start items-center gap-1 text-[#0056AA] hover:bg-blue-200 text-xs font-bold border border-[#0056AA] p-3 rounded-sm transition-colors'
                         onClick={clearFiltersHadler}
                     >
                         <FunnelX size={16} />

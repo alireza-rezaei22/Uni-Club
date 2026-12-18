@@ -9,7 +9,7 @@ function Filter() {
     const filters = useFilterSotre(state => state.filters);
     const setFilters = useFilterSotre(state => state.setFilters);
     const clearFilters = useFilterSotre(state => state.clearFilters);
-    const { data } = useFilters(filters)
+    useFilters()
     const [hasFilter, setHasFilter] = useState(false)
     const setFiltersHandler = (filter) => {
         setHasFilter(true)
@@ -19,7 +19,6 @@ function Filter() {
         setHasFilter(false)
         clearFilters()
     };
-
     const [drawerStatus, setDrawerStatus] = useState(false)
 
     return (

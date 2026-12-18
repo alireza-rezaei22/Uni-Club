@@ -1,21 +1,27 @@
-import { useProductsStore } from "@/store/uesProductsStore";
-import { useEffect } from "react";
+import { useEffect } from 'react'
+import { useProductsStore } from '@/store/uesProductsStore'
+import { useFilterSotre } from '@/store/useFilterStore'
 
-export default function useFilters(filters) {
+export default function useFilters() {
+  const filters = useFilterSotre(state => state.filters)
+  const currentPage = useFilterSotre(state => state.currentPage)
   const setProducts = useProductsStore(state => state.setProducts)
-  let filteredProducts = null
-  
+  const setProductsCount = useProductsStore(state => state.setProductsCount)
+
   useEffect(() => {
+    let cancelled = false
     const fetchData = async () => {
       const res = await fetch('/api/products', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(filters)
+        body: JSON.stringify({ ...filters, currentPage })
       })
-      filteredProducts = await res.json()
-      setProducts(filteredProducts)
+      if (cancelled) return
+      const filteredProducts = await res.json()
+      setProducts(filteredProducts.filteredProductsItems)
+      setProductsCount(filteredProducts.filteredProductsCount)
     }
     fetchData()
-  }, [filters])
-  return [filteredProducts]
+    return () => { cancelled = true }
+  }, [filters, currentPage])
 }

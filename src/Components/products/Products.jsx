@@ -7,32 +7,37 @@ import { UseMarkStore } from '@/store/useMarkesStore';
 import Loading from '../loading/Loading';
 import { SearchX } from 'lucide-react';
 import PopUp from '../popUp/PopUp';
+import { Pagination } from '@mui/material';
+import useFilters from '@/app/hooks/useFilters';
+import { useFilterSotre } from '@/store/useFilterStore';
 
-export default function Products({productsList}) {
+export default function Products({ productsList }) {
     const products = useProductsStore(state => state.products)
     const setProducts = useProductsStore(state => state.setProducts)
+    const ProductsCount = useProductsStore(state => state.count)
+    const setProductsCount = useProductsStore(state => state.setProductsCount)
     const userData = useAuthStore(state => state.user)
     const [loading, setLoading] = useState(true)
     const productsmarked = UseMarkStore(state => state.marks)
     const setProductsMarked = UseMarkStore(state => state.setMarks)
+    const currentPage = useFilterSotre(state => state.currentPage)
+    const setCurrentPage = useFilterSotre(state => state.setCurrentPage)
+
+    useFilters()
+    const handlePagination = (event, value) => {
+        setCurrentPage(value)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+
+    }
     useEffect(() => {
-        const getProducts = async () => {
-            const res = await fetch('/api/products')
-            if (res.ok) {
-                const apiProducts = await res.json()
-                setProducts(apiProducts.reverse())               
-                setLoading(false)
-            }
-        }
-        if (!productsList || productsList.status !== 200){
-            getProducts()
-        }else{
-            setProducts(productsList.products.reverse())
+        if (productsList?.status === 200) {
+            setProducts(productsList.productsItems)
+            setProductsCount(productsList.productsCount)
             setLoading(false)
         }
     }, [])
     useEffect(() => {
-        
+
         if (userData) {
             const getMarked = async () => {
                 const res = await fetch(`/api/markProducts`)
@@ -49,20 +54,36 @@ export default function Products({productsList}) {
                 loading ?
                     <Loading />
                     :
-                    <div className='flex flex-wrap items-start w-full h-full'>
+                    <div className='flex flex-col'>
+                        <div className='flex flex-wrap items-start w-full h-full'>
 
-                        {products.length ?
-                            products.map(product => {
-                                return <div key={product._id} className='w-full md:w-1/2 p-2'>
-                                    <ProductItem product={product} />
-                                </div>
-                            }) :
-                            <PopUp Icon={SearchX} msg={'هیچ محصولی یافت نشد'} />
+                            {products.length ?
+                                products.map(product => {
+                                    return <div key={product._id} className='w-full md:w-1/2 p-2'>
+                                        <ProductItem product={product} />
+                                    </div>
+                                }) :
+                                <PopUp Icon={SearchX} msg={'هیچ محصولی یافت نشد'} />
+                            }
+
+                        </div>
+                        {products?.length ?
+                            <Pagination
+                                sx={{
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    margin: '20px',
+                                }}
+                                color='primary'
+                                count={Math.ceil(ProductsCount / 8)}
+                                page={currentPage}
+                                dir="ltr"
+                                onChange={handlePagination}
+                            />: 
+                            <></>
                         }
                     </div>
             }
         </div>
-
-
     )
 }

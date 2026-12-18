@@ -1,13 +1,12 @@
 import connectToDB from "@/configs/DB";
 import productModel from "@/model/product";
-import userModel from "@/model/user";
-import authorizUser from "@/utils/authorizUser";
 
 export async function GET(request) {
     try {
         await connectToDB()
-        const products = await productModel.find({}, '-__v')
-        return Response.json({ products, status: 200 })
+        const productsItems = await productModel.find({}, '-__v').limit(8).lean()
+        const productsCount = await productModel.countDocuments().lean()
+        return Response.json({ productsItems, productsCount, status: 200 })
     } catch (error) {
         console.log(error);
         return Response.json({ error: 'خطایی سمت سرور پیش آمد', status: 500 })
@@ -15,14 +14,16 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-
     await connectToDB()
     const filters = await request.json()
+    const { order, price, condition, city, category,  currentPage = 1 } = filters
+    const pageSize = 8
+    const page = Number(currentPage) || 1
 
-    const { order, price, condition, city, category } = filters
     const query = {}
     if (category && category !== '-1') query.category = category
-    if (city && city !== '-1') query.city = city
+
+    // if (city && city !== '-1') query.city = city
     if (price) {
         query.price = {}
         if (price?.from) query.price.$gte = +price.from
@@ -31,6 +32,14 @@ export async function POST(request) {
     }
     if (condition) query.condition = condition
 
-    const filteredProducts = await productModel.find(query).sort(order)
-    return Response.json(filteredProducts);
+    const filteredProductsCount = await productModel.countDocuments(query).lean()
+
+    const filteredProductsItems = await productModel
+        .find(query)
+        .sort(order || {})
+        .skip((page - 1) * pageSize)
+        .limit(pageSize)
+        .lean()
+
+    return Response.json({ filteredProductsItems, filteredProductsCount } )
 }
