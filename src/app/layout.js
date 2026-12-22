@@ -22,9 +22,9 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   await connectToDB()
-  const global = await globalModel.findOne().select('isSnowFallActive -_id -__v').lean()
+  const global = await globalModel.findOne().select('isSnowFallActive -_id').lean()
   const isSnowFallActive = global?.isSnowFallActive ?? false
-  
+
   return (
     <html lang="fa">
       <body
