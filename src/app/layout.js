@@ -5,6 +5,9 @@ import { Vazirmatn } from "next/font/google";
 import BottomNav from "@/Components/bottomNav/BottomNav";
 import Footer from "@/Components/footer/Footer";
 import Navbar from "@/Components/navbar/Navbar";
+import globalModel from "@/model/global";
+import connectToDB from "@/configs/DB";
+import SnowfallBackground from "@/Components/SnowfallBackground/SnowfallBackground";
 
 const vazirmatn = Vazirmatn({
   subsets: ['arabic'],
@@ -18,19 +21,23 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
+  await connectToDB()
+  const { isSnowFallActive } = await globalModel.findOne().select('-_id -__v').lean()
+
   return (
     <html lang="fa">
       <body
         dir="rtl"
         className={`${vazirmatn.className} antialiased bg-zinc-900`}
       >
+        {isSnowFallActive && <SnowfallBackground isActive={isSnowFallActive} />}
         <AuthProvider>
           <Navbar />
           {children}
           <BottomNav />
           <Toaster />
         </AuthProvider>
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );

@@ -26,7 +26,7 @@ async function LastOstads() {
                         <GraduationCap />
                         <h3 className="font-semibold ">آخرین اساتید</h3>
                     </span>
-                    <Link href='/products/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
+                    <Link href='/ostads/' className="text-indigo-200 min-w-24 text-sm flex justify-center items-center cursor-pointer py-1 hover:bg-blue-300 hover:text-blue-500 rounded-full transition-colors">
                         مشاهده همه
                         <ChevronLeft />
                     </Link>

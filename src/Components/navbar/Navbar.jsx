@@ -19,7 +19,7 @@ export default function Navbar() {
       { name: 'ورود/ثبت نام', path: '/login-register', Icon: LogInIcon }
   ]
   return (
-    <nav className="bg-zinc-950 z-50 w-full p-2 flex justify-between items-center shadow-sm rounded-b-xl">
+    <nav className="bg-zinc-950 z-50 w-full sticky top-0 p-2 flex justify-center md:justify-between items-center shadow-sm rounded-b-xl">
       <ul className="hidden md:flex gap-5 mx-2">
         {routes.map((route, index) => {
           return <Link
