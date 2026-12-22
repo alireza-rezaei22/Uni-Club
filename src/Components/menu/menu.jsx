@@ -1,16 +1,16 @@
 "use client"
 import { useAuthStore } from '@/store/useAuthStore'
+import { useGlobalStore } from '@/store/useGlobalStore'
 import { UseMarkStore } from '@/store/useMarkesStore'
 import { useUOstadsStore } from '@/store/useUOstadsStore'
 import { UseUProductsStore } from '@/store/useUProductsStore'
 import { useUserCommentsStore } from '@/store/useUserCommentsStore'
-import { Bookmark, DollarSign, LogOut, Megaphone, MessageSquareIcon, MessagesSquare, PlusCircle, Receipt, ShoppingBasket, User2, UserCog2, UserPlus2, UserRound, UsersRound } from 'lucide-react'
+import { Switch } from '@mui/material'
+import { Bookmark, DollarSign, SnowflakeIcon, LogOut, Megaphone, MessageSquareIcon, MessagesSquare, PlusCircle, Receipt, ShoppingBasket, User2, UserCog2, UserPlus2, UserRound, UsersRound } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import toast from 'react-hot-toast'
-
-
 
 function Menu() {
     const userInfo = useAuthStore(state => state.user)
@@ -19,6 +19,8 @@ function Menu() {
     const clearUProducts = UseUProductsStore(state => state.clearUProducts)
     const clearOstads = useUOstadsStore(state => state.clearOstads)
     const clearMarks = UseMarkStore(state => state.clearMarks)
+    const isSnowFallActive = useGlobalStore(state => state.isSnowFallActive)
+    const setIsSnowFallActive = useGlobalStore(state => state.setIsSnowFallActive)
     const router = useRouter()
     const routes = [
         { name: 'اطلاعات من', Icon: UserCog2, path: '/panel/userInfo' },
@@ -37,6 +39,15 @@ function Menu() {
         { name: 'ثبت استاد', Icon: UserPlus2, path: '/panel/newOstad' },
         { name: 'خروج', Icon: LogOut, path: '/' },
     ]
+    const handleWinterThem = async () => {
+        const res = await fetch('/api/global', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isSnowFallActive: !isSnowFallActive })
+        })
+        const { isSnowFallActive: isSnowFallActiveRes } = await res.json()
+        setIsSnowFallActive(isSnowFallActiveRes)
+    }
     const logOutHandler = async () => {
         const res = await fetch('/api/logOut', { method: 'POST' })
         if (res.ok) {
@@ -80,8 +91,18 @@ function Menu() {
                             <route.Icon />
                             {route.name}
                         </Link>
-
                 })}
+                {userInfo?.role === 'admin' &&
+                    <span
+                        className='hover:bg-indigo-200 hover:text-gray-900 text-[#0056AA] flex flex-nowrap gap-2 justify-between items-center border-b border-zinc-500 px-2 py-4 rounded-md transition-colors'
+                    >
+                        <h3 className='flex gap-2 items-center'>
+                            <SnowflakeIcon />
+                            تم زمستانه
+                        </h3>
+                        <Switch checked={isSnowFallActive} onChange={handleWinterThem} />
+                    </span>
+                }
             </ul>
         </>
     )

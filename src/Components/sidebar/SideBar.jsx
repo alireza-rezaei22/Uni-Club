@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link'
 import React from 'react'
-import { UserCog2, ShoppingBasket, User2, MessageSquareIcon, Bookmark, MessagesSquare, LogOut, PlusCircle, DollarSign, UserPlus2, Megaphone, Receipt, UsersRound } from 'lucide-react'
+import { UserCog2, ShoppingBasket, User2, MessageSquareIcon, Bookmark, MessagesSquare, LogOut, PlusCircle, DollarSign, UserPlus2, Megaphone, Receipt, UsersRound, SnowflakeIcon } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { usePathname, useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
@@ -9,6 +9,8 @@ import { useUserCommentsStore } from '@/store/useUserCommentsStore'
 import { UseUProductsStore } from '@/store/useUProductsStore'
 import { useUOstadsStore } from '@/store/useUOstadsStore'
 import { UseMarkStore } from '@/store/useMarkesStore'
+import { Switch } from '@mui/material'
+import { useGlobalStore } from '@/store/useGlobalStore'
 
 function SideBar() {
     const userInfo = useAuthStore(state => state.user)
@@ -17,6 +19,8 @@ function SideBar() {
     const clearUProducts = UseUProductsStore(state => state.clearUProducts)
     const clearOstads = useUOstadsStore(state => state.clearOstads)
     const clearMarks = UseMarkStore(state => state.clearMarks)
+    const isSnowFallActive = useGlobalStore(state => state.isSnowFallActive)
+    const setIsSnowFallActive = useGlobalStore(state => state.setIsSnowFallActive)
     const router = useRouter()
     const pathname = usePathname()
     const routes = [
@@ -36,7 +40,15 @@ function SideBar() {
         { name: 'ثبت استاد', Icon: UserPlus2, path: '/panel/newOstad' },
         { name: 'خروج', Icon: LogOut, path: '/' },
     ]
-
+    const handleWinterThem = async () => {
+        const res = await fetch('/api/global', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isSnowFallActive: !isSnowFallActive })
+        })
+        const { isSnowFallActive: isSnowFallActiveRes } = await res.json()
+        setIsSnowFallActive(isSnowFallActiveRes)
+    }
     const logOutHandler = async () => {
 
         const res = await fetch('/api/logOut', { method: 'POST' })
@@ -76,34 +88,17 @@ function SideBar() {
                         </Link>
 
                 })}
-                {/* <Link href='/panel/userInfo' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <UserRound />
-                    اطلاعات من
-                </Link>
-                <Link href='/panel/myProducts' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <ShoppingBasket />
-                    آگهی های من
-                </Link>
-                <Link href='/' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <ShoppingBasket />
-                    معاملات من
-                </Link>
-                <Link href='/panel/newProduct' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <PlusCircle />
-                    اگهی جدید
-                </Link>
-                <Link href='/panel/markedProducts' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <Bookmark />
-                    نشان شده ها
-                </Link>
-                <Link href='/panel/chats' className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <MessagesSquare />
-                    گفتوگو های من
-                </Link>
-                <Link href={'/'} onClick={logOutHandler} className='flex flex-nowrap gap-2 items-center border-b border-zinc-500 px-2 py-4 rounded-md hover:bg-green-200 hover:text-gray-700 transition-colors'>
-                    <LogOut />
-                    خروج
-                </Link> */}
+                {userInfo?.role === 'admin' &&
+                    <span
+                        className='hover:bg-indigo-200 hover:text-gray-900 text-[#0056AA] flex flex-nowrap gap-2 justify-between items-center border-b border-zinc-500 px-2 py-4 rounded-md transition-colors'
+                    >
+                        <h3 className='flex gap-2 items-center'>
+                            <SnowflakeIcon />
+                            تم زمستانه
+                        </h3>
+                        <Switch checked={isSnowFallActive} onChange={handleWinterThem} />
+                    </span>
+                }
             </ul>
         </aside>
     )
