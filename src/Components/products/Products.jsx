@@ -11,7 +11,7 @@ import { Pagination } from '@mui/material';
 import useFilters from '@/app/hooks/useFilters';
 import { useFilterSotre } from '@/store/useFilterStore';
 
-export default function Products({ productsList }) {
+export default function Products({ productsList, productsCount }) {
     const products = useProductsStore(state => state.products)
     const setProducts = useProductsStore(state => state.setProducts)
     const ProductsCount = useProductsStore(state => state.count)
@@ -30,9 +30,9 @@ export default function Products({ productsList }) {
 
     }
     useEffect(() => {
-        if (productsList?.status === 200) {
-            setProducts(productsList.productsItems)
-            setProductsCount(productsList.productsCount)
+        if (productsList) {
+            setProducts(productsList)
+            setProductsCount(productsCount)
             setLoading(false)
         }
     }, [])
@@ -40,13 +40,13 @@ export default function Products({ productsList }) {
 
         if (userData) {
             const getMarked = async () => {
-                const res = await fetch(`/api/markProducts`)
+                const res = await fetch(`/api/markItems`)
                 const data = await res.json()
-                setProductsMarked(data.markedProductsItems)
+                setProductsMarked(data.markedItems)
             }
             getMarked()
         }
-    }, [products, userData])
+    }, [userData])
 
     return (
         <div className='flex-1 flex justify-center w-full'>

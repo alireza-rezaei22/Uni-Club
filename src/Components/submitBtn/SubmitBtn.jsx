@@ -15,7 +15,7 @@ function SubmitBtn({ isFormValid, children, bg, hover, disabledBg, Icon, pending
             className={`${active ? (bg ?? defaultBg) : (disabledBg ?? defaultDisabledBg)} ${active ? `hover:${(hover ?? defaultHover)}` : ''} ${active ? 'cursor-pointer' : ''} flex gap-2 justify-center items-center text-white font-bold w-full rounded-md py-2 px-4 transition-colors`}
             disabled={!active}
         >
-            {Icon && <Icon />}
+            {Icon && <Icon className={`${pending && 'animate-pulse'}`}/>}
             {pending ? (pendingMsg ?? defaultPendingMSG) : children}
         </button>
     )

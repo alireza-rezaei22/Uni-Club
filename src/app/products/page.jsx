@@ -3,16 +3,27 @@ import Products from "@/Components/products/Products";
 import Filter from "@/Components/filter/Filter";
 import { SearchX } from "lucide-react";
 import PopUp from "@/Components/popUp/PopUp";
+import productModel from "@/model/product";
+import connectToDB from "@/configs/DB";
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300
+
 export default async function ProductsPage() {
+  let productsList = null;
+  let productsCount = null;
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/products`, { next: { revalidate: 300 } })
-  const productsList = await res.json()
-  if (!res.ok) {
-    return (
-      <PopUp Icon={SearchX} msg={'اتصال برقرار نشد'} />
-    );
+  try {
+
+    await connectToDB()
+    productsList = await productModel.find({}, '-__v').limit(8).lean()
+    productsList = productsList.map((item) => ({
+      ...item,
+      _id: item._id.toString(),
+      ownerId: item.ownerId.toString(),
+    }));
+    productsCount = await productModel.countDocuments().lean()
+  } catch {
+    return <PopUp Icon={SearchX} msg={"اتصال برقرار نشد"} />;
   }
 
   return (
@@ -22,7 +33,7 @@ export default async function ProductsPage() {
           <Category />
           <Filter />
         </aside>
-        <Products productsList={productsList} />
+        <Products productsList={productsList} productsCount={productsCount} />
       </main>
     </>
   );

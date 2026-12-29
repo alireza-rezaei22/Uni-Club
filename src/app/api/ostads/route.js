@@ -6,13 +6,17 @@ export async function GET(request) {
     try {
         await connectToDB()
         const ostads = await ostadModel.find({}, '-__v').limit(8).lean()
-        const ostadsCount = await ostadModel.countDocuments().lean()
-        const getItems = await Promise.all(
-            ostads.map(async (item) => {
-                const count = await commentModel.countDocuments({ ostadId: item._id }).lean()
-                return { ...item, commentsCount: count }
-            })
-        )
+        const ostadsCount = await ostadModel.countDocuments()
+        const commentsCounts = await commentModel.aggregate([
+            { $match: { ostadId: { $in: ostadsArray.map(i => i._id) } } },
+            { $group: { _id: "$ostadId", count: { $sum: 1 } } },
+        ]);
+        const countMap = new Map(commentsCounts.map(c => [c._id.toString(), c.count]));
+        getItems = ostadsArray.map((item) => ({
+            ...item,
+            _id: item._id.toString(),
+            commentsCount: countMap.get(item._id) ?? 0,
+        }));
         return Response.json({ ostadsItems: getItems, ostadsCount, msg: 'لیست کاربران دریافت شد', status: 200 })
     } catch (error) {
         console.log(error);
@@ -32,7 +36,7 @@ export async function POST(request) {
     if (category && category !== '-1') query.category = category
     if (degrees && degrees.length > 0) query.degree = { $in: degrees }
 
-    const filteredOstadsCount = await ostadModel.countDocuments(query).lean()
+    const filteredOstadsCount = await ostadModel.countDocuments(query)
 
     const filteredOstads = await ostadModel
         .find(query)
@@ -41,14 +45,19 @@ export async function POST(request) {
         .limit(pageSize)
         .lean()
 
-    const filteredOstadItems = await Promise.all(
-        filteredOstads.map(async (item) => {
-            const count = await commentModel
-                .countDocuments({ ostadId: item._id })
-                .lean()
-            return { ...item, commentsCount: count }
-        })
-    )
+    const commentsCounts = await commentModel.aggregate([
+        { $match: { ostadId: { $in: filteredOstads.map((i) => i._id) } } },
+        { $group: { _id: "$ostadId", count: { $sum: 1 } } },
+    ]);
+
+    const countMap = new Map(
+        commentsCounts.map((c) => [c._id.toString(), c.count])
+    );
+
+    const filteredOstadItems = filteredOstads.map((item) => ({
+        ...item,
+        commentsCount: countMap.get(item._id.toString()) ?? 0,
+    }));
 
     return Response.json({ filteredOstadItems, filteredOstadsCount })
 }

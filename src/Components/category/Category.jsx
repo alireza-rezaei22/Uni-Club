@@ -5,14 +5,11 @@ import { Smartphone } from 'lucide-react';
 import { Watch } from 'lucide-react';
 import CategoryItem from '../categoryItem/CategoryItem';
 import { useFilterSotre } from '@/store/useFilterStore';
-import useFilters from '@/app/hooks/useFilters';
 
 
 function Category() {
-
     const filters = useFilterSotre(state => state.filters)
     const setFilters = useFilterSotre(state => state.setFilters)
-    const data = useFilters(filters)
     const selectCategory = (selected) => {
         setFilters({ category: selected })
     }
