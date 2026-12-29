@@ -1,24 +1,27 @@
 "use client"
 import { UseMarkStore } from '@/store/useMarkesStore';
 import { BookmarkCheck, BookmarkPlus } from 'lucide-react'
-import React, { useCallback, useEffect, useState, useTransition } from 'react'
+import React, { useCallback,useTransition, useOptimistic } from 'react'
 import toast from 'react-hot-toast';
 
 function MarkIcon({ itemId, type }) {
   const [isPending, startTransition] = useTransition()
-  const [isMarked, setIsMarked] = useState(false)
   const userMarkeds = UseMarkStore(state => state.marks)
   const setUserMarkeds = UseMarkStore(state => state.setMarks)
+  const isMarked = UseMarkStore(state =>
+    state.marks.some(marked => marked?._id === itemId)
+  )
+  const [optimisticMarked, setOptimisticMarked] = useOptimistic(isMarked)
 
   const addToMarked = useCallback(async (event) => {
     event.preventDefault()
-    setIsMarked(!isMarked)
     startTransition(async () => {
+      setOptimisticMarked(!isMarked)
       if (isMarked) {
         try {
           const res = await fetch('/api/markItems', {
             method: 'DELETE',
-            header: {
+            headers: {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
@@ -54,7 +57,7 @@ function MarkIcon({ itemId, type }) {
         try {
           const res = await fetch('/api/markItems', {
             method: 'POST',
-            header: {
+            headers: {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
@@ -94,9 +97,6 @@ function MarkIcon({ itemId, type }) {
 
   }
   )
-  useEffect(() => {
-    setIsMarked(userMarkeds.some(marked => marked?._id == itemId));
-  }, [userMarkeds])
 
   return (
     <button
@@ -104,8 +104,9 @@ function MarkIcon({ itemId, type }) {
       onClick={(e) => {
         addToMarked(e)
       }}
+      disabled={isPending}
     >   {
-        isMarked ?
+        optimisticMarked ?
           <BookmarkCheck
             className={`text-green-600`}
           />
