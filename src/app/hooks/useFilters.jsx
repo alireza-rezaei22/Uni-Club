@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useProductsStore } from '@/store/uesProductsStore'
 import { useFilterSotre } from '@/store/useFilterStore'
 
@@ -7,8 +7,12 @@ export default function useFilters() {
   const currentPage = useFilterSotre(state => state.currentPage)
   const setProducts = useProductsStore(state => state.setProducts)
   const setProductsCount = useProductsStore(state => state.setProductsCount)
-
+  const isFirstRender = useRef(true)
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     let cancelled = false
     const fetchData = async () => {
       const res = await fetch('/api/products', {

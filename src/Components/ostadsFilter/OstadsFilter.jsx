@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react'
 import { Accordion, AccordionDetails, AccordionSummary, Drawer, Typography } from '@mui/material'
 import { ChevronDown, Funnel, FunnelX } from 'lucide-react'
-import useOstadsFilters from '@/app/hooks/useOstadsFilters'
 import { useFilterOstadStore } from '@/store/useFilterOstadStore'
 
 function OstadsFilter() {
@@ -15,7 +14,6 @@ function OstadsFilter() {
     const clearFilters = useFilterOstadStore(state => state.clearFilters);
     const [hasFilter, setHasFilter] = useState(false)
     const [drawerStatus, setDrawerStatus] = useState(false)
-    useOstadsFilters()
     
     const clearFiltersHadler = () => {
         setHasFilter(false)

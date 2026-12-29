@@ -2,14 +2,12 @@
 import React, { useState } from 'react'
 import { Accordion, AccordionDetails, AccordionSummary, Drawer, Typography } from '@mui/material'
 import { ChevronDown, Funnel, FunnelX } from 'lucide-react'
-import useFilters from '@/app/hooks/useFilters'
 import { useFilterSotre } from '@/store/useFilterStore'
 
 function Filter() {
     const filters = useFilterSotre(state => state.filters);
     const setFilters = useFilterSotre(state => state.setFilters);
     const clearFilters = useFilterSotre(state => state.clearFilters);
-    useFilters()
     const [hasFilter, setHasFilter] = useState(false)
     const setFiltersHandler = (filter) => {
         setHasFilter(true)

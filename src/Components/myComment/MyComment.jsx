@@ -29,12 +29,12 @@ function MyComment(props) {
 
     return (
         <Link key={_id} href={`/ostad/${ostad?._id}`}>
-            <div className='min-w-72 h-44  bg-zinc-900 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-[#0056AA] transition-colors'>
+            <div className='min-w-72 h-44  bg-zinc-950 hover:bg-zinc-800 flex flex-col justify-between gap-2 p-3 rounded-md border-2 border-[#0056AA] transition-colors'>
                 <div className='flex justify-between gap-2'>
                     <span className='flex flex-col gap-2 w-2/3'>
                         <h2 className='text-md text-zinc-400 md:text-lg font-bold'>استاد {ostad?.name}</h2>
                         <span className='bg-gradient-to-l from-zinc-100 p-2 h-full rounded-lg flex flex-col gap-2'>
-                            <p className=' text-zinc-600 text-xs md:text-sm font-semibold line-clamp-3'><b className='font-bold text-sm'>کامنت شما:</b> {comment}</p>
+                            <p className=' text-zinc-600 text-xs md:text-sm font-semibold line-clamp-2'><b className='font-bold text-sm'>کامنت شما:</b> {comment}</p>
                             <button
                                 className='bg-zinc-300 text-zinc-700 rounded-full p-1 w-fit cursor-pointer flex justify-center items-center gap-2 hover:bg-red-500 hover:text-white transition-all hover:animate-pulse'
                                 onClick={deleteComment}

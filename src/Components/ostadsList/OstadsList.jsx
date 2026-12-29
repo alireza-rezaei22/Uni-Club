@@ -11,7 +11,7 @@ import { Pagination } from '@mui/material';
 import { useFilterOstadStore } from '@/store/useFilterOstadStore';
 import useOstadsFilters from '@/app/hooks/useOstadsFilters';
 
-export default function OstadsList({ ostadsArray }) {
+export default function OstadsList({ ostadItems, ostadsCountProp }) {
     const ostads = useOstadsStore(state => state.ostads)
     const setOstads = useOstadsStore(state => state.setOstads)
     const ostadsCount = useOstadsStore(state => state.count)
@@ -30,9 +30,9 @@ export default function OstadsList({ ostadsArray }) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     useEffect(() => {
-        if (ostadsArray?.status === 200) {
-            setOstads(ostadsArray.ostadsItems)
-            setOstadsCount(ostadsArray.ostadsCount)
+        if (ostadItems) {
+            setOstads(ostadItems)
+            setOstadsCount(ostadsCountProp)
             setLoading(false)
         }
     }, [])
@@ -46,7 +46,7 @@ export default function OstadsList({ ostadsArray }) {
             }
             getMarked()
         }
-    }, [ostads, userData])
+    }, [userData])
 
     return (
         <div className='flex-1 flex justify-center w-full'>
